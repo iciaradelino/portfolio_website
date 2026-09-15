@@ -6,6 +6,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiMail } from "react-icons/hi";
 import { IoChevronDown, IoClose } from "react-icons/io5";
 import { FiExternalLink, FiMapPin } from "react-icons/fi";
+import ThemeToggle from "./components/ThemeToggle";
 
 // Define a type for project media items (images or videos)
 interface ProjectMedia {
@@ -90,7 +91,7 @@ export default function Home() {
             href={part}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#8F2D56] hover:text-[#D81159] underline transition-colors"
+            className="text-accent-muted hover:text-accent underline transition-colors"
             onClick={(e) => e.stopPropagation()}
           >
             {part}
@@ -638,11 +639,15 @@ export default function Home() {
 
   return (
     <div 
-      className="min-h-screen p-8 bg-white text-[#1d1d1f] flex flex-col" 
+      className="min-h-screen p-8 bg-background text-foreground flex flex-col" 
       style={mainContainerStyle}
     >
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-[60]">
+        <ThemeToggle />
+      </div>
+
       {/* Mobile Header - Appears on scroll */}
-      <header className={`md:hidden fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-sm shadow-sm p-4 z-50 flex justify-end items-center transition-transform duration-300 ease-in-out ${isMobile && showMobileHeader ? 'translate-y-0' : '-translate-y-full'}`}>
+      <header className={`md:hidden fixed top-0 left-0 right-0 bg-header backdrop-blur-sm shadow-sm p-4 pr-16 z-50 flex justify-end items-center transition-transform duration-300 ease-in-out ${isMobile && showMobileHeader ? 'translate-y-0' : '-translate-y-full'}`}>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -654,25 +659,25 @@ export default function Home() {
 
       {/* Mobile Menu Panel - Slides from top, short, right-aligned */}
       <div 
-        className={`md:hidden fixed top-16 right-4 w-auto h-auto bg-white rounded-md z-40 px-6 py-4 shadow-md transition-transform duration-300 ease-in-out transform origin-top-right ${isMobileMenuOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'}`}
+        className={`md:hidden fixed top-16 right-4 w-auto h-auto bg-surface text-foreground rounded-md z-40 px-6 py-4 shadow-md transition-transform duration-300 ease-in-out transform origin-top-right ${isMobileMenuOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'}`}
       >
         <nav>
           {/* Align items to the end (right) */}
           <ul className="flex flex-col items-end space-y-3 text-base font-medium">
             <li>
-                <a href="#experience" onClick={(e) => handleMobileNavClick(e, 'experience')} className="block py-1 hover:text-[#D81159]">Experience</a>
+                <a href="#experience" onClick={(e) => handleMobileNavClick(e, 'experience')} className="block py-1 hover:text-accent">Experience</a>
               </li>
               <li>
-                <a href="#projects" onClick={(e) => handleMobileNavClick(e, 'projects')} className="block py-1 hover:text-[#D81159]">Projects</a>
+                <a href="#projects" onClick={(e) => handleMobileNavClick(e, 'projects')} className="block py-1 hover:text-accent">Projects</a>
               </li>
               <li>
-                <a href="#competitions" onClick={(e) => handleMobileNavClick(e, 'competitions')} className="block py-1 hover:text-[#D81159]">Competitions</a>
+                <a href="#competitions" onClick={(e) => handleMobileNavClick(e, 'competitions')} className="block py-1 hover:text-accent">Competitions</a>
               </li>
               <li>
-                <a href="#technologies" onClick={(e) => handleMobileNavClick(e, 'technologies')} className="block py-1 hover:text-[#D81159]">Skills</a>
+                <a href="#technologies" onClick={(e) => handleMobileNavClick(e, 'technologies')} className="block py-1 hover:text-accent">Skills</a>
               </li>
               <li>
-                <a href="#about" onClick={(e) => handleMobileNavClick(e, 'about')} className="block py-1 hover:text-[#D81159]">About Me</a>
+                <a href="#about" onClick={(e) => handleMobileNavClick(e, 'about')} className="block py-1 hover:text-accent">About Me</a>
               </li>
           </ul>
         </nav>
@@ -680,7 +685,7 @@ export default function Home() {
 
       <div className="max-w-4xl mx-auto w-full relative">
         <div ref={introRef} style={introStyle} className="mb-4">
-          <h1 className={`clean-heading text-4xl md:text-5xl font-semibold mb-8 text-[#1d1d1f] text-left transform transition-all ease-out duration-700 delay-100 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <h1 className={`clean-heading text-4xl md:text-5xl font-semibold mb-8 text-foreground text-left transform transition-all ease-out duration-700 delay-100 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             Hi, I am <span className="gradient-text">Iciar</span>!
           </h1>
           <div className={`mb-8 transform transition-all ease-out duration-700 delay-200 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
@@ -715,16 +720,16 @@ export default function Home() {
             </a>
             <button
               onClick={() => copyToClipboard('iciaradelinoordax@gmail.com')}
-              className="group relative flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-[#FFBC42] text-[#1d1d1f] rounded-full text-sm md:text-[12px] font-normal tracking-wide transition-all duration-200 hover:scale-110"
+              className="group relative flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-gold text-[#1d1d1f] rounded-full text-sm md:text-[12px] font-normal tracking-wide transition-all duration-200 hover:scale-110"
             >
               <HiMail className="text-sm md:text-lg" />
               Email
-              <span className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+              <span className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-tooltip text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
                 {copied ? 'Copied!' : 'Copy email to clipboard'}
               </span>
             </button>
-            <div className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-gray-100 text-[#1d1d1f] rounded-full text-sm md:text-[12px] font-normal tracking-wide">
-              <FiMapPin className="text-sm md:text-lg text-[#D81159]" />
+            <div className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-surface-muted text-foreground rounded-full text-sm md:text-[12px] font-normal tracking-wide">
+              <FiMapPin className="text-sm md:text-lg text-accent" />
               Based in Madrid
             </div>
           </div>
@@ -732,7 +737,7 @@ export default function Home() {
           {/* Scroll down indicator - only visible when scrollY is 0 AND intro is not locked - Re-enable for mobile */}
           <div className={`flex flex-col items-center justify-center transform transition-all ease-out duration-700 delay-400 ${startIntroAnimation ? `translate-y-0 ${(scrollY > 0 || introLocked) ? 'opacity-0' : 'opacity-70'}` : 'opacity-0 translate-y-10'}`}>
             <svg 
-              className="w-6 h-6 text-gray-500 animate-bounce" 
+              className="w-6 h-6 text-subtle animate-bounce" 
               fill="none" 
               strokeLinecap="round" 
               strokeLinejoin="round" 
@@ -754,7 +759,7 @@ export default function Home() {
             <ul ref={navListRef} className="relative flex flex-col gap-6 text-sm md:text-base sticky top-[15vh] font-light tracking-wide pl-3">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 w-[2px] rounded-full bg-[#D81159] transition-[top,height,opacity] duration-300 ease-out"
+                className="pointer-events-none absolute left-0 w-[2px] rounded-full bg-accent transition-[top,height,opacity] duration-300 ease-out"
                 style={{
                   top: navIndicator.top,
                   height: navIndicator.height,
@@ -773,7 +778,7 @@ export default function Home() {
                     onClick={(e) => handleNavClick(e, item.id)}
                     className={`transition-all duration-200 block ${
                       activeSection === item.id
-                        ? 'text-[#D81159] font-semibold'
+                        ? 'text-accent font-semibold'
                         : 'hover:scale-105'
                     }`}
                   >
@@ -804,9 +809,9 @@ export default function Home() {
                           <>
                             {exp.role} @&nbsp;
                             {exp.website ? (
-                              <a href={exp.website} target="_blank" rel="noopener noreferrer" className="text-[#8F2D56] hover:text-[#D81159] underline transition-colors">{exp.company}</a>
+                              <a href={exp.website} target="_blank" rel="noopener noreferrer" className="text-accent-muted hover:text-accent underline transition-colors">{exp.company}</a>
                             ) : (
-                              <span className="text-[#8F2D56]">{exp.company}</span>
+                              <span className="text-accent-muted">{exp.company}</span>
                             )}
                           </>
                         )}
@@ -816,16 +821,16 @@ export default function Home() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Visit ${exp.company} link`}
-                            className="text-[#8F2D56] hover:text-[#D81159] transition-colors shrink-0"
+                            className="text-accent-muted hover:text-accent transition-colors shrink-0"
                           >
                             <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
                           </a>
                         )}
                       </h3>
-                      <p className="text-sm md:text-base font-normal text-[#8F2D56] md:ml-4 mt-2 md:mt-0">{exp.date}</p>
+                      <p className="text-sm md:text-base font-normal text-accent-muted md:ml-4 mt-2 md:mt-0">{exp.date}</p>
                     </div>
                     <div className="mb-2">
-                      <p className="font-light text-sm md:text-base leading-relaxed text-zinc-700 text-justify">
+                      <p className="font-light text-sm md:text-base leading-relaxed text-muted text-justify">
                         {Array.isArray(exp.description) ? (
                           <>
                             {exp.description.map((desc, idx) => (
@@ -867,7 +872,7 @@ export default function Home() {
                                   className="object-cover object-top transition-opacity duration-300 group-hover/site:opacity-80"
                                 />
                               </div>
-                              <span className="mt-2 block text-xs font-light tracking-wider uppercase text-zinc-500 transition-colors group-hover/site:text-[#8F2D56]">
+                              <span className="mt-2 block text-xs font-light tracking-wider uppercase text-subtle transition-colors group-hover/site:text-accent-muted">
                                 {site.label}
                               </span>
                             </a>
@@ -917,7 +922,7 @@ export default function Home() {
                               {project.media.map((item) => (
                                 <div
                                   key={item.src}
-                                  className="relative flex-shrink-0 w-[120px] sm:w-[140px] aspect-[9/19] overflow-hidden bg-zinc-100"
+                                  className="relative flex-shrink-0 w-[120px] sm:w-[140px] aspect-[9/19] overflow-hidden bg-surface-muted"
                                 >
                                   <Image
                                     src={item.src}
@@ -937,7 +942,7 @@ export default function Home() {
                           onClick={() => toggleProject(project.id)}
                           aria-expanded={isExpanded}
                           aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${project.title}`}
-                          className="relative w-full aspect-[16/9] mb-4 overflow-hidden bg-zinc-100 cursor-pointer group block"
+                          className="relative w-full aspect-[16/9] mb-4 overflow-hidden bg-surface-muted cursor-pointer group block"
                         >
                           {preview.type === 'video' ? (
                             <video
@@ -967,7 +972,7 @@ export default function Home() {
                             type="button"
                             onClick={() => toggleProject(project.id)}
                             aria-expanded={isExpanded}
-                            className="text-left cursor-pointer hover:text-[#8F2D56] transition-colors"
+                            className="text-left cursor-pointer hover:text-accent-muted transition-colors"
                           >
                             {project.title}
                           </button>
@@ -977,7 +982,7 @@ export default function Home() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Visit ${project.title}`}
-                              className="text-[#8F2D56] hover:text-[#D81159] transition-colors shrink-0"
+                              className="text-accent-muted hover:text-accent transition-colors shrink-0"
                             >
                               <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
                             </a>
@@ -988,7 +993,7 @@ export default function Home() {
                           onClick={() => toggleProject(project.id)}
                           aria-expanded={isExpanded}
                           aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${project.title} details`}
-                          className="shrink-0 text-[#8F2D56] hover:text-[#D81159] transition-colors cursor-pointer"
+                          className="shrink-0 text-accent-muted hover:text-accent transition-colors cursor-pointer"
                         >
                           <IoChevronDown
                             className={`w-5 h-5 transition-transform duration-300 ${
@@ -1002,7 +1007,7 @@ export default function Home() {
                         type="button"
                         onClick={() => toggleProject(project.id)}
                         aria-expanded={isExpanded}
-                        className="text-[#8F2D56] font-light text-xs md:text-sm tracking-wider uppercase text-left cursor-pointer"
+                        className="text-accent-muted font-light text-xs md:text-sm tracking-wider uppercase text-left cursor-pointer"
                       >
                         {project.techStack}
                       </button>
@@ -1017,13 +1022,13 @@ export default function Home() {
                             project.description.map((descPoint, descIndex) => (
                               <p
                                 key={descIndex}
-                                className="font-light text-sm md:text-base leading-relaxed text-zinc-700 text-justify mb-2 last:mb-0"
+                                className="font-light text-sm md:text-base leading-relaxed text-muted text-justify mb-2 last:mb-0"
                               >
                                 • {renderTextWithLinks(descPoint)}
                               </p>
                             ))
                           ) : (
-                            <p className="font-light text-sm md:text-base leading-relaxed text-zinc-700 text-justify">
+                            <p className="font-light text-sm md:text-base leading-relaxed text-muted text-justify">
                               {renderTextWithLinks(project.description)}
                             </p>
                           )}
@@ -1037,14 +1042,14 @@ export default function Home() {
 
             <section id="competitions" className="scroll-mt-8 reveal" data-reveal>
               <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">Competitions and awards</h2>
-              <ul className="divide-y divide-zinc-200">
+              <ul className="divide-y divide-border">
                 {competitionsData.map((item, index) => (
                   <li
                     key={item.id}
                     className="flex gap-3 sm:gap-4 py-3.5 reveal-child"
                     style={{ '--reveal-index': index } as CSSProperties}
                   >
-                    <span className="w-14 sm:w-16 shrink-0 pt-0.5 text-sm md:text-base font-medium tabular-nums text-[#8F2D56]">
+                    <span className="w-14 sm:w-16 shrink-0 pt-0.5 text-sm md:text-base font-medium tabular-nums text-accent-muted">
                       {item.place}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -1052,11 +1057,11 @@ export default function Home() {
                         <h3 className="text-lg md:text-xl font-medium tracking-tight leading-snug">
                           {item.title}
                         </h3>
-                        <span className="shrink-0 text-sm md:text-base font-light text-zinc-500">
+                        <span className="shrink-0 text-sm md:text-base font-light text-subtle">
                           {item.date}
                         </span>
                       </div>
-                      <p className="mt-0.5 font-light text-sm md:text-base text-zinc-500">
+                      <p className="mt-0.5 font-light text-sm md:text-base text-subtle">
                         {item.description}
                       </p>
                     </div>
@@ -1080,9 +1085,9 @@ export default function Home() {
                       {category.items.map((skill) => (
                         <div
                           key={skill}
-                          className="p-2 border rounded-lg shadow-sm hover:shadow-md transition-shadow"
+                          className="p-2 border border-border bg-surface rounded-lg shadow-sm hover:shadow-md transition-shadow"
                         >
-                          <h3 className="text-sm md:text-base font-medium text-[#8F2D56]">{skill}</h3>
+                          <h3 className="text-sm md:text-base font-medium text-accent-muted">{skill}</h3>
                         </div>
                       ))}
                     </div>
@@ -1113,7 +1118,7 @@ export default function Home() {
                       style={{ 
                         width: isMobile ? '200px' : '160px',
                         height: isMobile ? '150px' : '120px',
-                        background: 'white'
+                        background: 'var(--surface-muted)'
                       }}
                     >
                       <Image

@@ -24,17 +24,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* always land at the top on refresh so the intro stays centered */}
+        {/* apply stored/system theme before paint to avoid a flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `history.scrollRestoration="manual";window.scrollTo(0,0);`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();history.scrollRestoration="manual";window.scrollTo(0,0);`,
           }}
         />
       </head>
       <body
-        className={`${inter.variable} font-sans antialiased`}
+        className={`${inter.variable} font-sans antialiased bg-background text-foreground`}
       >
         {children}
         <Analytics />

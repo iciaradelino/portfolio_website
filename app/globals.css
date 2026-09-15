@@ -1,23 +1,59 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --scrollbar-width: 0px; /* Default value, will be calculated by JS */
+  --foreground: #1d1d1f;
+  --muted: #3f3f46;
+  --subtle: #71717a;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --header: rgba(255, 255, 255, 0.82);
+  --border: #e4e4e7;
+  --accent: #d81159;
+  --accent-muted: #8f2d56;
+  --gold: #ffbc42;
+  --tooltip: #000000;
+  --scrollbar-width: 0px; /* default value, will be calculated by js */
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0c0c0e;
+  --foreground: #f4f4f5;
+  --muted: #d4d4d8;
+  --subtle: #a1a1aa;
+  --surface: #18181b;
+  --surface-muted: #27272a;
+  --header: rgba(12, 12, 14, 0.82);
+  --border: #3f3f46;
+  --accent: #f03a70;
+  --accent-muted: #e08aaa;
+  --gold: #ffbc42;
+  --tooltip: #18181b;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-header: var(--header);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-gold: var(--gold);
+  --color-tooltip: var(--tooltip);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
 }
 
 body {
@@ -54,7 +90,7 @@ body.modal-open .fixed {
 }
 
 .gradient-text {
-  background: linear-gradient(to right, #D81159, #8F2D56);
+  background: linear-gradient(to right, var(--accent), var(--accent-muted));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -101,7 +137,7 @@ body.modal-open .fixed {
 }
 
 .modal-backdrop-visible {
-  @apply bg-white/60 backdrop-blur-sm;
+  @apply bg-background/60 backdrop-blur-sm;
   opacity: 1;
 }
 
@@ -111,7 +147,7 @@ body.modal-open .fixed {
 }
 
 .modal-content {
-  @apply bg-white rounded-xl shadow-2xl p-6 md:p-8 max-w-4xl w-11/12 max-h-[85vh] overflow-y-auto relative flex flex-col z-10;
+  @apply bg-surface text-foreground rounded-xl shadow-2xl p-6 md:p-8 max-w-4xl w-11/12 max-h-[85vh] overflow-y-auto relative flex flex-col z-10;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

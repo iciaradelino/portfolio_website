@@ -13,7 +13,7 @@ const LoadingScreen = () => {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: '#FFF', // Or your desired background color
+      backgroundColor: 'var(--background)',
       zIndex: 9999,
     }}>
       <svg 
@@ -31,7 +31,7 @@ const LoadingScreen = () => {
         <path 
           clipPath="url(#wave-clip-path)"
           d="M 0 50 Q 25 25, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50" // Path is 3 cycles long (each cycle 100 units)
-          stroke="#D81159" // Your primary color
+          stroke="var(--accent)"
           strokeWidth="4"
           fill="none"
           strokeLinecap="round"
