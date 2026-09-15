@@ -26,10 +26,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* apply stored/system theme before paint to avoid a flash */}
+        {/* apply stored theme before paint to avoid a flash; light is the default */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();history.scrollRestoration="manual";window.scrollTo(0,0);`,
+            __html: `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark");}catch(e){}})();history.scrollRestoration="manual";window.scrollTo(0,0);`,
           }}
         />
       </head>
