@@ -207,6 +207,7 @@ export default function Home() {
       company: 'Vulpix AI',
       role: 'Software Engineering Intern',
       website: 'https://new.vulpix-ai.com/',
+      link: 'https://ecg-model-website.vercel.app/',
       date: 'June – July 2026',
       description: [
         'Developed and trained a Convolutional Neural Network (CNN) to analyze ECG data into 5 distinct diagnostic categories.',
