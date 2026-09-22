@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,14 +30,16 @@ export default function RootLayout({
         {/* apply stored theme before paint to avoid a flash; light is the default */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark");}catch(e){}})();history.scrollRestoration="manual";window.scrollTo(0,0);`,
+            __html: `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark");var l=localStorage.getItem("lang");if(l==="es"||l==="en")document.documentElement.lang=l;}catch(e){}})();history.scrollRestoration="manual";window.scrollTo(0,0);`,
           }}
         />
       </head>
       <body
         className={`${inter.variable} font-sans antialiased bg-background text-foreground`}
       >
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
         <Analytics />
       </body>
     </html>

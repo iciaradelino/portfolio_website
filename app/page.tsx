@@ -7,6 +7,9 @@ import { HiMail } from "react-icons/hi";
 import { IoChevronDown, IoClose } from "react-icons/io5";
 import { FiExternalLink, FiMapPin } from "react-icons/fi";
 import ThemeToggle from "./components/ThemeToggle";
+import LanguageToggle from "./components/LanguageToggle";
+import { dictionaries, label } from "./i18n/dictionaries";
+import { useLanguage } from "./i18n/LanguageProvider";
 
 // Define a type for project media items (images or videos)
 interface ProjectMedia {
@@ -66,12 +69,15 @@ export default function Home() {
   // State for intro animation
   const [startIntroAnimation, setStartIntroAnimation] = useState(false);
 
+  const { locale } = useLanguage();
+  const t = dictionaries[locale];
+
   const navItems = [
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'competitions', label: 'Competitions' },
-    { id: 'technologies', label: 'Skills' },
-    { id: 'about', label: 'About Me' },
+    { id: 'experience', label: t.nav.experience },
+    { id: 'projects', label: t.nav.projects },
+    { id: 'competitions', label: t.nav.competitions },
+    { id: 'technologies', label: t.nav.technologies },
+    { id: 'about', label: t.nav.about },
   ] as const;
 
   const navListRef = useRef<HTMLUListElement>(null);
@@ -102,260 +108,180 @@ export default function Home() {
     });
   };
 
-  // Restructured Project Data
+  // project copy comes from the active locale; media paths stay shared
   const projectsData: Project[] = [
     {
       id: "climbr",
-      title: "Climbr - Social Media App for Climbers",
+      title: t.projects.climbr.title,
       techStack: "React Native • Expo Go • MongoDB • Flask",
-      description: [
-        "Developed the frontend and backend for a social media application tailored for climbers.",
-        "Features include post sharing, user profiles, workout tracking, and following other climbers.",
-        "Currently deployed to the Play Store for internal testing, with a full public release planned soon."
-      ],
+      description: t.projects.climbr.description,
       media: [
-        { type: 'image', src: "/images/projects/climbr/climbr-1.png", alt: "Climbr login screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-2.png", alt: "Climbr app screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-3.png", alt: "Climbr app screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-4.png", alt: "Climbr app screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-5.png", alt: "Climbr app screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-6.png", alt: "Climbr app screen" },
-        { type: 'image', src: "/images/projects/climbr/climbr-7.png", alt: "Climbr app screen" },
+        { type: 'image', src: "/images/projects/climbr/climbr-1.png", alt: t.projects.climbr.alts[0] },
+        { type: 'image', src: "/images/projects/climbr/climbr-2.png", alt: t.projects.climbr.alts[1] },
+        { type: 'image', src: "/images/projects/climbr/climbr-3.png", alt: t.projects.climbr.alts[2] },
+        { type: 'image', src: "/images/projects/climbr/climbr-4.png", alt: t.projects.climbr.alts[3] },
+        { type: 'image', src: "/images/projects/climbr/climbr-5.png", alt: t.projects.climbr.alts[4] },
+        { type: 'image', src: "/images/projects/climbr/climbr-6.png", alt: t.projects.climbr.alts[5] },
+        { type: 'image', src: "/images/projects/climbr/climbr-7.png", alt: t.projects.climbr.alts[6] },
       ],
     },
     {
       id: "population",
-      title: "Population Calculator - Travel Time Demographics",
+      title: t.projects.population.title,
       techStack: "Next.js • Python FastAPI • PostgreSQL • PostGIS",
       link: "https://population-calculator-roan.vercel.app/",
-      description: [
-        "Built a web application that calculates population within travel time isochrones for any location in Europe.",
-        "Interactive map interface with support for walking, cycling, and driving modes with adjustable travel times (5-60 minutes).",
-        "Integrated Eurostat census data (2021) with OpenRouteService API for real-time isochrone generation and spatial analysis.",
-      ],
-      media: [{ type: 'image', src: "/images/population_calculator.png", alt: "Population Calculator Application" }],
+      description: t.projects.population.description,
+      media: [{ type: 'image', src: "/images/population_calculator.png", alt: t.projects.population.alts[0] }],
     },
     {
       id: "mappy",
-      title: "Mappy - Travel Planning Platform",
+      title: t.projects.mappy.title,
       techStack: "React • Next.js • TypeScript • Supabase",
-      description: [ 
-        "Designed and implemented the UI/UX for a travel planning web application using React and JavaScript.",
-        "Developed the backend infrastructure utilizing TypeScript, Supabase, and integrated Amadeus and OpenAI APIs for enhanced functionality."
-      ],
-      media: [{ type: 'image', src: "/images/mappy_image.png", alt: "Mappy Travel Planning Platform" }],
+      description: t.projects.mappy.description,
+      media: [{ type: 'image', src: "/images/mappy_image.png", alt: t.projects.mappy.alts[0] }],
     },
     {
       id: "robopreneur",
-      title: "Robopreneur - Human & Robot Simulation",
+      title: t.projects.robopreneur.title,
       techStack: "Python • Mesa • Solara",
-      description: [
-        "Built an agent-based simulation to study human–robot interaction with cryptocurrency-based task rewards.",
-        "Mesa powers the simulation backend; a Solara web interface exposes live controls, wealth trends, battery levels, inequality metrics, and time allocation charts."
-      ],
+      description: t.projects.robopreneur.description,
       media: [
-        { type: 'image', src: "/images/projects/simulator/simulator.png", alt: "Robopreneur human and robot simulation dashboard" },
+        { type: 'image', src: "/images/projects/simulator/simulator.png", alt: t.projects.robopreneur.alts[0] },
       ],
     },
     {
       id: "film-revenue",
-      title: "Film Revenue Prediction - Multimodal ML Pipeline",
+      title: t.projects["film-revenue"].title,
       techStack: "Python • Gradient Boosting • Embeddings • Feature Engineering",
-      description: [
-        "Built a multimodal pipeline to predict film revenue by combining poster embeddings, synopsis embeddings, and structured metadata to train gradient boosting models.",
-        "The largest performance gains came from richer feature engineering, not from model selection."
-      ],
+      description: t.projects["film-revenue"].description,
       media: [],
     },
     {
       id: "clothing",
-      title: "Clothing Recognition Website",
+      title: t.projects.clothing.title,
       techStack: "Python • OpenCV • YOLOv8 • Machine Learning",
-      description: [
-        "Trained a YOLOv8 computer vision model on the Fashionpedia dataset in Google Colab for real-time clothing item identification.",
-        "Integrated the model into a functional website.",
-        "Currently developing a mobile application version."
-      ],
+      description: t.projects.clothing.description,
       media: [],
     }
   ];
 
-  // Experience Data
   const experienceData: Experience[] = [
     {
       id: 'ie-cyphy',
       company: 'IE CyPhy Life',
-      role: 'Research Assistant',
+      role: t.experience['ie-cyphy'].role,
       website: 'https://cyphy.life/',
-      date: 'Sep 2025 – Present',
-      description: [
-        'Working on simulation models to evaluate the scalability and efficiency of a human-robot interaction system with cryptocurrency-based task rewards.',
-      ],
+      date: t.experience['ie-cyphy'].date,
+      description: t.experience['ie-cyphy'].description,
     },
     {
       id: 'innovis',
       company: 'Innovis VC',
-      role: 'Head of Ventures',
+      role: t.experience.innovis.role,
       website: 'https://www.innovis.vc/',
-      date: 'January 2026 – Present',
-      description: [
-        'Leading the quality assurance and strategic direction of startup sourcing activities: ensuring alignment with investment criteria, assessing sourced opportunities, providing pitch feedback, and advancing high-potential opportunities for partner VC firms.',
-      ],
+      date: t.experience.innovis.date,
+      description: t.experience.innovis.description,
     },
     {
       id: 'vulpix',
       company: 'Vulpix AI',
-      role: 'Software Engineering Intern',
+      role: t.experience.vulpix.role,
       website: 'https://new.vulpix-ai.com/',
       link: 'https://ecg-model-website.vercel.app/',
-      date: 'June – July 2026',
-      description: [
-        'Developed and trained a Convolutional Neural Network (CNN) to analyze ECG data into 5 distinct diagnostic categories.',
-        'Redesigned the company website (full-stack) using Next.js and integrated forms with Resend.',
-      ],
+      date: t.experience.vulpix.date,
+      description: t.experience.vulpix.description,
     },
     {
       id: 'huuh',
       company: 'huuh.me',
-      role: 'Software Engineering Intern',
-      date: 'June – July 2025',
-      description: [
-        'Helped implement multimodal RAG capabilities and image processing pipelines across both backend and frontend, as well as other feature implementations.',
-      ],
+      role: t.experience.huuh.role,
+      date: t.experience.huuh.date,
+      description: t.experience.huuh.description,
     },
     {
       id: 'rentee',
       company: 'Rentee',
-      role: 'Software Engineering Intern',
+      role: t.experience.rentee.role,
       website: 'https://www.rentee.es/',
       link: 'https://rentee-managersuite-demo-frontend.vercel.app/analytics',
-      date: 'June – July 2025',
-      description: [
-        'Built the company\'s second platform from scratch, Rentee Manager Suite, to help property managers organize and analyze their clients\' financial data. Responsible for the backend architecture, database design, and frontend user experience.',
-      ],
+      date: t.experience.rentee.date,
+      description: t.experience.rentee.description,
     },
     {
       id: 'frontier',
       company: 'Frontier Diagnostics',
-      role: 'Frontend App Developer',
+      role: t.experience.frontier.role,
       website: 'https://frontierdiagnostics.net/',
-      date: 'June 2025',
-      description: [
-        'Developed a mobile application for Frontier Diagnostics, a breast cancer diagnostics company specializing in personalized treatments. The app keeps patients informed with key updates like appointments and signing documents, and offers an anonymous social space for support and connection during treatment.',
-      ],
+      date: t.experience.frontier.date,
+      description: t.experience.frontier.description,
     },
     {
       id: 'freelance',
       company: 'Freelance',
-      role: 'Freelance Web Developer',
+      role: t.experience.freelance.role,
       website: '#',
-      date: 'March 2025 – Present',
-      description: [
-        'Offering freelance web design and development services for clients seeking high-end, custom websites. I specialize in React and Next.js to build visually compelling, high-converting websites.',
-      ],
+      date: t.experience.freelance.date,
+      description: t.experience.freelance.description,
     },
   ];
 
   const competitionsData: Competition[] = [
-    {
-      id: 'gdg-rl',
-      place: '1st',
-      title: 'Google Developers Group RL Hackathon',
-      description: 'Built RL agent to play top-down shooter game',
-      date: 'April 2025',
-    },
-    {
-      id: 'ie-venture-lab',
-      place: 'Top 12 of 145',
-      title: 'IE Venture Lab',
-      description: 'IE University startup accelerator for student ventures',
-      date: 'March 2026',
-    },
-    {
-      id: 'hacked',
-      place: '1st',
-      title: 'IE HackEd Hackathon',
-      description: 'Built a learning platform for ADHD students',
-      date: 'March 2025',
-    },
-    {
-      id: 'tv-mappy',
-      place: 'Top 5 of 20',
-      title: '2025 Tech Venture Bootcamp',
-      description: 'Startup intensive: built Mappy, a travel planning platform',
-      date: 'March 2025',
-    },
-    {
-      id: 'ntt',
-      place: '7th',
-      title: 'NTT Hackathon',
-      description: 'ML model for wind and solar energy production prediction',
-      date: 'February 2025',
-    },
-    {
-      id: 'tv-carlink',
-      place: '3rd',
-      title: '2024 Tech Venture Bootcamp',
-      description: 'Startup intensive: built Carlink, carsharing platform',
-      date: 'October 2024',
-    },
-    {
-      id: 'top1',
-      place: 'Top 1',
-    title: 'Class ranking',
-      description: 'Out of 81 CS & AI students',
-      date: 'First and second year',
-    },
+    { id: 'gdg-rl', ...t.competitions['gdg-rl'] },
+    { id: 'ie-venture-lab', ...t.competitions['ie-venture-lab'] },
+    { id: 'hacked', ...t.competitions.hacked },
+    { id: 'tv-mappy', ...t.competitions['tv-mappy'] },
+    { id: 'ntt', ...t.competitions.ntt },
+    { id: 'tv-carlink', ...t.competitions['tv-carlink'] },
+    { id: 'top1', ...t.competitions.top1 },
   ];
 
-  // skills derived from projects + experience on this site
   const skillsData: { title: string; items: string[] }[] = [
     {
-      title: 'Languages',
+      title: t.skills.languages,
       items: ['Python', 'C', 'TypeScript', 'Solidity'],
     },
     {
-      title: 'Web & App Development',
+      title: t.skills.web,
       items: ['React', 'Next.js', 'React Native', 'Expo Go'],
     },
     {
-      title: 'Backend & Databases',
+      title: t.skills.backend,
       items: ['Flask', 'FastAPI', 'Supabase', 'MongoDB', 'PostgreSQL', 'PostGIS'],
     },
     {
-      title: 'Machine Learning & AI',
+      title: t.skills.ml,
       items: [
-        'Computer Vision',
+        t.skills.computerVision,
         'OpenCV',
         'Gradient Boosting',
         'Embeddings',
         'Multimodal RAG',
-        'Reinforcement Learning',
+        t.skills.reinforcementLearning,
       ],
     },
     {
-      title: 'Tools',
+      title: t.skills.tools,
       items: ['Git', 'Docker', 'Azure Cloud', 'Vercel', ],
     },
   ];
 
   const personalImages = [
-    { src: "/images/personal/horse_jump.jpg", alt: "Horse Jumping" },
-    { src: "/images/personal/scuba.jpg", alt: "Scuba Diving" },
-    { src: "/images/personal/surfskate.jpg", alt: "Surfskate" },
-    { src: "/images/personal/wing.jpg", alt: "Wing Foiling" },
-    { src: "/images/personal/horse2.jpg", alt: "Horseback Riding" },
-    { src: "/images/personal/surf.jpg", alt: "Surfing" },
-    { src: "/images/personal/piano.JPG", alt: "Playing Piano" },
-    { src: "/images/personal/horse.PNG", alt: "Horse" },
-    { src: "/images/personal/surf2.jpg", alt: "Surfing" }
+    { src: "/images/personal/horse_jump.jpg", alt: t.about.imageAlts[0] },
+    { src: "/images/personal/scuba.jpg", alt: t.about.imageAlts[1] },
+    { src: "/images/personal/surfskate.jpg", alt: t.about.imageAlts[2] },
+    { src: "/images/personal/wing.jpg", alt: t.about.imageAlts[3] },
+    { src: "/images/personal/horse2.jpg", alt: t.about.imageAlts[4] },
+    { src: "/images/personal/surf.jpg", alt: t.about.imageAlts[5] },
+    { src: "/images/personal/piano.JPG", alt: t.about.imageAlts[6] },
+    { src: "/images/personal/horse.PNG", alt: t.about.imageAlts[7] },
+    { src: "/images/personal/surf2.jpg", alt: t.about.imageAlts[8] }
   ];
 
   // freelance landing page previews
   const freelanceSites = [
-    { src: "/images/web/vulpix.png", alt: "Vulpix AI landing page", label: "Vulpix AI", href: "https://new.vulpix-ai.com/" },
-    { src: "/images/web/governance.png", alt: "The Governance Post landing page", label: "Governance Post", href: "https://the-governance-post.vercel.app/" },
-    { src: "/images/web/arte.png", alt: "Arte en Papel landing page", label: "Arte en Papel", href: "https://arteenpapel.vercel.app/" },
+    { src: "/images/web/vulpix.png", alt: t.freelance.alts[0], label: "Vulpix AI", href: "https://new.vulpix-ai.com/" },
+    { src: "/images/web/governance.png", alt: t.freelance.alts[1], label: "Governance Post", href: "https://the-governance-post.vercel.app/" },
+    { src: "/images/web/arte.png", alt: t.freelance.alts[2], label: "Arte en Papel", href: "https://arteenpapel.vercel.app/" },
   ];
 
   const nextPersonalImage = () => {
@@ -580,7 +506,7 @@ export default function Home() {
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
     return () => window.removeEventListener('resize', updateIndicator);
-  }, [activeSection]);
+  }, [activeSection, locale, t.nav.experience, t.nav.projects, t.nav.competitions, t.nav.technologies, t.nav.about]);
 
   // reveal sections once the main content is visible enough to notice motion
   useEffect(() => {
@@ -643,15 +569,16 @@ export default function Home() {
       className="min-h-screen p-8 bg-background text-foreground flex flex-col" 
       style={mainContainerStyle}
     >
-      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-[60]">
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-[60] flex items-center gap-1">
+        <LanguageToggle />
         <ThemeToggle />
       </div>
 
       {/* Mobile Header - Appears on scroll */}
-      <header className={`md:hidden fixed top-0 left-0 right-0 bg-header backdrop-blur-sm shadow-sm p-4 pr-16 z-50 flex justify-end items-center transition-transform duration-300 ease-in-out ${isMobile && showMobileHeader ? 'translate-y-0' : '-translate-y-full'}`}>
+      <header className={`md:hidden fixed top-0 left-0 right-0 bg-header backdrop-blur-sm shadow-sm p-4 pr-32 z-50 flex justify-end items-center transition-transform duration-300 ease-in-out ${isMobile && showMobileHeader ? 'translate-y-0' : '-translate-y-full'}`}>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMobileMenuOpen ? t.ui.closeMenu : t.ui.openMenu}
           className="z-50 text-2xl" // Ensure button is clickable above backdrop
         >
           {isMobileMenuOpen ? <IoClose /> : <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}> <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" /> </svg>}
@@ -665,21 +592,11 @@ export default function Home() {
         <nav>
           {/* Align items to the end (right) */}
           <ul className="flex flex-col items-end space-y-3 text-base font-medium">
-            <li>
-                <a href="#experience" onClick={(e) => handleMobileNavClick(e, 'experience')} className="block py-1 hover:text-accent">Experience</a>
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={(e) => handleMobileNavClick(e, item.id)} className="block py-1 hover:text-accent">{item.label}</a>
               </li>
-              <li>
-                <a href="#projects" onClick={(e) => handleMobileNavClick(e, 'projects')} className="block py-1 hover:text-accent">Projects</a>
-              </li>
-              <li>
-                <a href="#competitions" onClick={(e) => handleMobileNavClick(e, 'competitions')} className="block py-1 hover:text-accent">Competitions</a>
-              </li>
-              <li>
-                <a href="#technologies" onClick={(e) => handleMobileNavClick(e, 'technologies')} className="block py-1 hover:text-accent">Skills</a>
-              </li>
-              <li>
-                <a href="#about" onClick={(e) => handleMobileNavClick(e, 'about')} className="block py-1 hover:text-accent">About Me</a>
-              </li>
+            ))}
           </ul>
         </nav>
       </div>
@@ -687,16 +604,16 @@ export default function Home() {
       <div className="max-w-4xl mx-auto w-full relative">
         <div ref={introRef} style={introStyle} className="mb-4">
           <h1 className={`clean-heading text-4xl md:text-5xl font-semibold mb-8 text-foreground text-left transform transition-all ease-out duration-700 delay-100 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            Hi, I am <span className="gradient-text">Iciar</span>!
+            {t.intro.greetingStart}<span className="gradient-text">Iciar</span>{t.intro.greetingEnd}
           </h1>
           <div className={`mb-8 transform transition-all ease-out duration-700 delay-200 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             {/* Full Description for larger screens */}
             <p className="text-lg md:text-xl leading-relaxed font-light tracking-tight text-justify hidden md:block">
-              Welcome to my portfolio website. I am a Computer Science and Artificial Intelligence student with an insatiable curiosity and a true passion for learning. I have hands-on experience in web and app development as well as machine learning models. I also have some background in the startup industry with several prizes in entrepreneurial competitions. I am especially interested in robotics and exploring the intersection between the virtual and physical world. I am open to new opportunities!
+              {t.intro.description}
             </p>
             {/* Shorter Description for mobile screens */}
             <p className="text-base md:text-lg leading-relaxed font-light tracking-tight text-justify block md:hidden">
-              I'm a CompSci & AI student passionate about web/app development, ML, and robotics. Experienced in startups and eager for new opportunities.
+              {t.intro.descriptionMobile}
             </p>
           </div>
 
@@ -708,7 +625,7 @@ export default function Home() {
               className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-[#D81159] text-white rounded-full text-sm md:text-[12px] font-normal tracking-wide transition-all duration-200 hover:scale-110"
             >
               <FaGithub className="text-sm md:text-lg" />
-              GitHub
+              {t.intro.github}
             </a>
             <a
               href="https://www.linkedin.com/in/ic%C3%ADar-adeli%C3%B1o-219b53331/?trk=opento_sprofile_topcard"
@@ -717,21 +634,21 @@ export default function Home() {
               className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-[#8F2D56] text-white rounded-full text-sm md:text-[12px] font-normal tracking-wide transition-all duration-200 hover:scale-110"
             >
               <FaLinkedin className="text-sm md:text-lg" />
-              LinkedIn
+              {t.intro.linkedin}
             </a>
             <button
               onClick={() => copyToClipboard('iciaradelinoordax@gmail.com')}
               className="group relative flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-gold text-[#1d1d1f] rounded-full text-sm md:text-[12px] font-normal tracking-wide transition-all duration-200 hover:scale-110"
             >
               <HiMail className="text-sm md:text-lg" />
-              Email
+              {t.intro.email}
               <span className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-tooltip text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
-                {copied ? 'Copied!' : 'Copy email to clipboard'}
+                {copied ? t.intro.copied : t.intro.copyEmail}
               </span>
             </button>
             <div className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-surface-muted text-foreground rounded-full text-sm md:text-[12px] font-normal tracking-wide">
               <FiMapPin className="text-sm md:text-lg text-accent" />
-              Based in Madrid
+              {t.intro.basedInMadrid}
             </div>
           </div>
           
@@ -794,7 +711,7 @@ export default function Home() {
           <div className="flex-1 space-y-16 max-w-2xl w-full">
             {/* Experience Section */}
             <section id="experience" className="scroll-mt-8 reveal" data-reveal>
-              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">Experience</h2>
+              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">{t.sections.experience}</h2>
               <div className="space-y-8">
                 {experienceData.map((exp, index) => (
                   <div
@@ -821,7 +738,7 @@ export default function Home() {
                             href={exp.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Visit ${exp.company} link`}
+                            aria-label={label(t.ui.visit, exp.company)}
                             className="text-accent-muted hover:text-accent transition-colors shrink-0"
                           >
                             <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
@@ -840,7 +757,7 @@ export default function Home() {
                                   <>
                                     {desc}
                                     {idx === exp.description.length - 1 && (
-                                      <> Recent projects include:</>
+                                      <>{t.ui.recentProjects}</>
                                     )}
                                   </>
                                 ) : (
@@ -887,7 +804,7 @@ export default function Home() {
             </section>
 
             <section id="projects" className="scroll-mt-8 reveal" data-reveal>
-              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">Projects</h2>
+              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">{t.sections.projects}</h2>
               <div className="space-y-10">
                 {projectsData.map((project, index) => {
                   const isExpanded = expandedProjectId === project.id;
@@ -912,7 +829,7 @@ export default function Home() {
                             }
                           }}
                           aria-expanded={isExpanded}
-                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${project.title}`}
+                          aria-label={label(isExpanded ? t.ui.collapse : t.ui.expand, project.title)}
                           className="w-full mb-4 cursor-pointer group"
                         >
                           <div className="overflow-hidden">
@@ -942,7 +859,7 @@ export default function Home() {
                           type="button"
                           onClick={() => toggleProject(project.id)}
                           aria-expanded={isExpanded}
-                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${project.title}`}
+                          aria-label={label(isExpanded ? t.ui.collapse : t.ui.expand, project.title)}
                           className="relative w-full aspect-[16/9] mb-4 overflow-hidden bg-surface-muted cursor-pointer group block"
                         >
                           {preview.type === 'video' ? (
@@ -982,7 +899,7 @@ export default function Home() {
                               href={project.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Visit ${project.title}`}
+                              aria-label={label(t.ui.visit, project.title)}
                               className="text-accent-muted hover:text-accent transition-colors shrink-0"
                             >
                               <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
@@ -993,7 +910,7 @@ export default function Home() {
                           type="button"
                           onClick={() => toggleProject(project.id)}
                           aria-expanded={isExpanded}
-                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${project.title} details`}
+                          aria-label={label(isExpanded ? t.ui.collapse : t.ui.expandDetails, project.title)}
                           className="shrink-0 text-accent-muted hover:text-accent transition-colors cursor-pointer"
                         >
                           <IoChevronDown
@@ -1042,7 +959,7 @@ export default function Home() {
             </section>
 
             <section id="competitions" className="scroll-mt-8 reveal" data-reveal>
-              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">Competitions and awards</h2>
+              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8 tracking-tight">{t.sections.competitions}</h2>
               <ul className="divide-y divide-border">
                 {competitionsData.map((item, index) => (
                   <li
@@ -1072,7 +989,7 @@ export default function Home() {
             </section>
 
             <section id="technologies" className="scroll-mt-8 reveal" data-reveal>
-              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8">Skills and technologies</h2>
+              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8">{t.sections.skills}</h2>
               
               <div className="space-y-8">
                 {skillsData.map((category, index) => (
@@ -1098,10 +1015,9 @@ export default function Home() {
             </section>
 
             <section id="about" className="scroll-mt-8 mb-16 reveal" data-reveal>
-              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8">About Me</h2>
+              <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8">{t.sections.about}</h2>
               <p className="text-base md:text-lg font-light leading-relaxed text-justify mb-8 reveal-child" style={{ '--reveal-index': 0 } as CSSProperties}>
-                I'm a very curious and active person, always looking to get out of my comfort zone, try new things and meet new people. 
-                Besides from coding and academics, I love doing adrenaline-rushing sports. Currently I really enjoy climbing, padel and horseriding. 
+                {t.about.text} 
               </p>
               
               <div className="w-full overflow-hidden relative reveal-child" style={{ '--reveal-index': 1 } as CSSProperties}>
