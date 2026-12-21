@@ -191,6 +191,24 @@ const en: Dictionary = {
     },
   },
   projects: {
+    pianogo: {
+      title: "PianoGo - Sheet Music Reader for Beginner Pianists",
+      description: [
+        "Built a web app that labels every note in uploaded sheet music (MusicXML or PDF) with letter names or solfège.",
+        "Practise measure by measure on two on-screen keyboards, one per hand, linked to the score; scanned PDFs and photos are read with optical music recognition (Audiveris).",
+        "Split into two Node.js + TypeScript services with their own SQL Server databases, deployed to Azure Container Apps through GitHub Actions.",
+      ],
+      alts: ["PianoGo demo video"],
+    },
+    pokerface: {
+      title: "Pokerface - Face-to-Face Online Poker",
+      description: [
+        "Online Texas Hold'em played over webcams: every player's camera sits around one table, and you act with hand signals instead of buttons.",
+        "Gestures are recognised in the browser with MediaPipe and video goes peer to peer over WebRTC, so it never reaches the server.",
+        "Team project of six; I designed and built the UI in React and was Product Owner for the first sprint.",
+      ],
+      alts: ["Pokerface create player screen", "Pokerface lobby with leaderboard"],
+    },
     climbr: {
       title: "Climbr - Social Media App for Climbers",
       description: [
@@ -420,6 +438,24 @@ const es: Dictionary = {
     },
   },
   projects: {
+    pianogo: {
+      title: "PianoGo - Lector de partituras para pianistas principiantes",
+      description: [
+        "Creé una web que etiqueta cada nota de una partitura subida (MusicXML o PDF) con su nombre en letras o en solfeo.",
+        "Se practica compás a compás en dos teclados en pantalla, uno por mano, vinculados a la partitura; los PDF escaneados y las fotos se leen con reconocimiento óptico de música (Audiveris).",
+        "Dividida en dos servicios Node.js + TypeScript, cada uno con su base de datos SQL Server, desplegados en Azure Container Apps con GitHub Actions.",
+      ],
+      alts: ["Vídeo de demostración de PianoGo"],
+    },
+    pokerface: {
+      title: "Pokerface - Póker online cara a cara",
+      description: [
+        "Texas Hold'em online jugado por webcam: la cámara de cada jugador rodea la mesa y se juega con gestos de la mano en lugar de botones.",
+        "Los gestos se reconocen en el navegador con MediaPipe y el vídeo va de un jugador a otro por WebRTC, sin pasar por el servidor.",
+        "Proyecto en equipo de seis; diseñé y desarrollé la interfaz en React y fui Product Owner en el primer sprint.",
+      ],
+      alts: ["Pantalla de creación de jugador de Pokerface", "Lobby de Pokerface con la clasificación"],
+    },
     climbr: {
       title: "Climbr - Red social para escaladores",
       description: [
