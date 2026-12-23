@@ -26,7 +26,6 @@ interface Project {
   description: string | string[]; // Allow single string or array for bullet points
   media: ProjectMedia[];
   link?: string; // optional external site
-  wideGallery?: boolean; // landscape screenshots instead of phone screens
 }
 
 // Define a type for experience data
@@ -125,11 +124,7 @@ export default function Home() {
       techStack: "React • Vite • MediaPipe • WebRTC • WebSocket • Azure",
       link: "https://github.com/iciaradelino/pokerface",
       description: t.projects.pokerface.description,
-      wideGallery: true,
-      media: [
-        { type: 'image', src: "/images/projects/pokerface/pokerface-1.webp", alt: t.projects.pokerface.alts[0] },
-        { type: 'image', src: "/images/projects/pokerface/pokerface-2.webp", alt: t.projects.pokerface.alts[1] },
-      ],
+      media: [{ type: 'video', src: "/images/projects/pokerface/pokerface.mp4", alt: t.projects.pokerface.alts[0] }],
     },
     {
       id: "climbr",
@@ -861,17 +856,13 @@ export default function Home() {
                               {project.media.map((item) => (
                                 <div
                                   key={item.src}
-                                  className={`relative flex-shrink-0 overflow-hidden bg-surface-muted ${
-                                    project.wideGallery
-                                      ? 'w-[85%] aspect-[2000/1190]'
-                                      : 'w-[120px] sm:w-[140px] aspect-[9/19]'
-                                  }`}
+                                  className="relative flex-shrink-0 w-[120px] sm:w-[140px] aspect-[9/19] overflow-hidden bg-surface-muted"
                                 >
                                   <Image
                                     src={item.src}
                                     alt={item.alt}
                                     fill
-                                    sizes={project.wideGallery ? '(max-width: 768px) 85vw, 680px' : '140px'}
+                                    sizes="140px"
                                     className="object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
                                   />
                                 </div>

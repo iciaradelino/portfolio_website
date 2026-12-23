@@ -207,7 +207,7 @@ const en: Dictionary = {
         "Gestures are recognised in the browser with MediaPipe and video goes peer to peer over WebRTC, so it never reaches the server.",
         "Team project of six; I designed and built the UI in React and was Product Owner for the first sprint.",
       ],
-      alts: ["Pokerface create player screen", "Pokerface lobby with leaderboard"],
+      alts: ["Pokerface demo video"],
     },
     climbr: {
       title: "Climbr - Social Media App for Climbers",
@@ -454,7 +454,7 @@ const es: Dictionary = {
         "Los gestos se reconocen en el navegador con MediaPipe y el vídeo va de un jugador a otro por WebRTC, sin pasar por el servidor.",
         "Proyecto en equipo de seis; diseñé y desarrollé la interfaz en React y fui Product Owner en el primer sprint.",
       ],
-      alts: ["Pantalla de creación de jugador de Pokerface", "Lobby de Pokerface con la clasificación"],
+      alts: ["Vídeo de demostración de Pokerface"],
     },
     climbr: {
       title: "Climbr - Red social para escaladores",
