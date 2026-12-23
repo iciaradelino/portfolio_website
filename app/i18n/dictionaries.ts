@@ -233,7 +233,7 @@ const en: Dictionary = {
         "Interactive map interface with support for walking, cycling, and driving modes with adjustable travel times (5-60 minutes).",
         "Integrated Eurostat census data (2021) with OpenRouteService API for real-time isochrone generation and spatial analysis.",
       ],
-      alts: ["Population Calculator Application"],
+      alts: ["Population Calculator demo video"],
     },
     mappy: {
       title: "Mappy - Travel Planning Platform",
@@ -480,7 +480,7 @@ const es: Dictionary = {
         "Mapa interactivo con modos a pie, en bici y en coche, y tiempos de viaje ajustables (5-60 minutos).",
         "Integré los datos censales de Eurostat (2021) con la API de OpenRouteService para generar isocronas y analizar el espacio en tiempo real.",
       ],
-      alts: ["Aplicación Population Calculator"],
+      alts: ["Vídeo de demostración de Population Calculator"],
     },
     mappy: {
       title: "Mappy - Plataforma de planificación de viajes",

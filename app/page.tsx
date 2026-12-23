@@ -147,7 +147,7 @@ export default function Home() {
       techStack: "Next.js • Python FastAPI • PostgreSQL • PostGIS",
       link: "https://population-calculator-roan.vercel.app/",
       description: t.projects.population.description,
-      media: [{ type: 'image', src: "/images/population_calculator.png", alt: t.projects.population.alts[0] }],
+      media: [{ type: 'video', src: "/images/projects/population/population.mp4", alt: t.projects.population.alts[0] }],
     },
     {
       id: "mappy",
