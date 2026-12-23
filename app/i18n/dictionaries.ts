@@ -136,6 +136,7 @@ const en: Dictionary = {
       "Vulpix AI landing page",
       "The Governance Post landing page",
       "Arte en Papel landing page",
+      "Yukan landing page",
     ],
   },
   experience: {
@@ -383,6 +384,7 @@ const es: Dictionary = {
       "Landing de Vulpix AI",
       "Landing de The Governance Post",
       "Landing de Arte en Papel",
+      "Landing de Yukan",
     ],
   },
   experience: {

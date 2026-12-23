@@ -296,6 +296,7 @@ export default function Home() {
   // freelance landing page previews
   const freelanceSites = [
     { src: "/images/web/vulpix.png", alt: t.freelance.alts[0], label: "Vulpix AI", href: "https://new.vulpix-ai.com/" },
+    { src: "/images/web/yukan.png", alt: t.freelance.alts[3], label: "Yukan", href: "https://website-eta-rosy-30.vercel.app/es" },
     { src: "/images/web/governance.png", alt: t.freelance.alts[1], label: "Governance Post", href: "https://the-governance-post.vercel.app/" },
     { src: "/images/web/arte.png", alt: t.freelance.alts[2], label: "Arte en Papel", href: "https://arteenpapel.vercel.app/" },
   ];
@@ -788,21 +789,21 @@ export default function Home() {
                         )}
                       </p>
                       {exp.id === 'freelance' && (
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                        <div className="flex gap-3 mt-4 overflow-x-auto snap-x hide-scrollbar">
                           {freelanceSites.map((site) => (
                             <a
                               key={site.href}
                               href={site.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group/site block"
+                              className="group/site block shrink-0 snap-start w-[260px] sm:w-[290px]"
                             >
                               <div className="relative aspect-[16/10] overflow-hidden">
                                 <Image
                                   src={site.src}
                                   alt={site.alt}
                                   fill
-                                  sizes="(max-width: 640px) 100vw, 200px"
+                                  sizes="290px"
                                   className="object-cover object-top transition-opacity duration-300 group-hover/site:opacity-80"
                                 />
                               </div>
