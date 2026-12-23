@@ -118,7 +118,7 @@ body.modal-open .fixed {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(calc(-280px * 9 - 1rem * 8)); /* Original for mobile */
+    transform: translateX(calc(-50% - 0.25rem)); /* one full set of photos plus half the gap, so the loop is seamless */
   }
 }
 

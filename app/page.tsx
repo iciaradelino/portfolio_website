@@ -583,10 +583,10 @@ export default function Home() {
 
   return (
     <div 
-      className="min-h-screen p-8 bg-background text-foreground flex flex-col" 
+      className="min-h-screen px-5 py-8 md:px-8 bg-background text-foreground flex flex-col" 
       style={mainContainerStyle}
     >
-      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-[60] flex items-center gap-1">
+      <div className="fixed top-2.5 right-3 md:top-6 md:right-6 z-[60] flex items-center gap-1">
         <LanguageToggle />
         <ThemeToggle />
       </div>
@@ -596,11 +596,16 @@ export default function Home() {
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? t.ui.closeMenu : t.ui.openMenu}
-          className="z-50 text-2xl" // Ensure button is clickable above backdrop
+          className="z-50 text-2xl p-2 -m-2" // Ensure button is clickable above backdrop
         >
           {isMobileMenuOpen ? <IoClose /> : <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}> <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" /> </svg>}
         </button>
       </header>
+
+      {/* Tap anywhere outside the menu to close it */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-30" aria-hidden="true" onClick={() => setIsMobileMenuOpen(false)} />
+      )}
 
       {/* Mobile Menu Panel - Slides from top, short, right-aligned */}
       <div 
@@ -608,10 +613,10 @@ export default function Home() {
       >
         <nav>
           {/* Align items to the end (right) */}
-          <ul className="flex flex-col items-end space-y-3 text-base font-medium">
+          <ul className="flex flex-col items-end space-y-1 text-base font-medium">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} onClick={(e) => handleMobileNavClick(e, item.id)} className="block py-1 hover:text-accent">{item.label}</a>
+                <a href={`#${item.id}`} onClick={(e) => handleMobileNavClick(e, item.id)} className="block py-2 hover:text-accent">{item.label}</a>
               </li>
             ))}
           </ul>
@@ -625,11 +630,11 @@ export default function Home() {
           </h1>
           <div className={`mb-8 transform transition-all ease-out duration-700 delay-200 ${startIntroAnimation ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             {/* Full Description for larger screens */}
-            <p className="text-lg md:text-xl leading-relaxed font-light tracking-tight text-justify hidden md:block">
+            <p className="text-lg md:text-xl leading-relaxed font-light tracking-tight md:text-justify hidden md:block">
               {t.intro.description}
             </p>
             {/* Shorter Description for mobile screens */}
-            <p className="text-base md:text-lg leading-relaxed font-light tracking-tight text-justify block md:hidden">
+            <p className="text-base md:text-lg leading-relaxed font-light tracking-tight md:text-justify block md:hidden">
               {t.intro.descriptionMobile}
             </p>
           </div>
@@ -659,7 +664,7 @@ export default function Home() {
             >
               <HiMail className="text-sm md:text-lg" />
               {t.intro.email}
-              <span className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-tooltip text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+              <span className={`${copied ? '' : 'hidden md:block'} absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-tooltip text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
                 {copied ? t.intro.copied : t.intro.copyEmail}
               </span>
             </button>
@@ -737,35 +742,39 @@ export default function Home() {
                     style={{ '--reveal-index': index } as CSSProperties}
                   >
                     <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                      <h3 className="text-lg md:text-xl font-medium tracking-tight mb-2 flex items-center gap-2">
+                      <h3 className="text-lg md:text-xl font-medium tracking-tight mb-2 md:flex md:items-center md:gap-2">
                         {exp.id === 'freelance' ? (
                           exp.role
                         ) : (
                           <>
                             {exp.role} @&nbsp;
+                            {/* keeps the company name and its link icon on the same line on phones */}
+                            <span className="whitespace-nowrap md:contents">
                             {exp.website ? (
                               <a href={exp.website} target="_blank" rel="noopener noreferrer" className="text-accent-muted hover:text-accent underline transition-colors">{exp.company}</a>
                             ) : (
                               <span className="text-accent-muted">{exp.company}</span>
                             )}
-                          </>
-                        )}
+                        {exp.link && <span className="md:hidden">&nbsp;</span>}
                         {exp.link && (
                           <a
                             href={exp.link}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={label(t.ui.visit, exp.company)}
-                            className="text-accent-muted hover:text-accent transition-colors shrink-0"
+                            className="inline-block align-middle p-2.5 pl-1 -my-2.5 -mr-2.5 md:p-0 md:m-0 text-accent-muted hover:text-accent transition-colors shrink-0"
                           >
                             <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
                           </a>
+                        )}
+                            </span>
+                          </>
                         )}
                       </h3>
                       <p className="text-sm md:text-base font-normal text-accent-muted md:ml-4 mt-2 md:mt-0">{exp.date}</p>
                     </div>
                     <div className="mb-2">
-                      <p className="font-light text-sm md:text-base leading-relaxed text-muted text-justify">
+                      <p className="font-light text-sm md:text-base leading-relaxed text-muted md:text-justify">
                         {Array.isArray(exp.description) ? (
                           <>
                             {exp.description.map((desc, idx) => (
@@ -901,8 +910,8 @@ export default function Home() {
                         </button>
                       ) : null}
 
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 className="text-lg md:text-xl font-medium tracking-tight flex items-center gap-2 flex-wrap">
+                      <div className="flex items-start justify-between gap-5 md:gap-3 mb-2">
+                        <h3 className="text-lg md:text-xl font-medium tracking-tight flex items-start gap-3 md:items-center md:gap-2 md:flex-wrap">
                           <button
                             type="button"
                             onClick={() => toggleProject(project.id)}
@@ -917,7 +926,7 @@ export default function Home() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={label(t.ui.visit, project.title)}
-                              className="text-accent-muted hover:text-accent transition-colors shrink-0"
+                              className="p-2.5 -m-2.5 mt-[-0.25rem] md:p-0 md:m-0 text-accent-muted hover:text-accent transition-colors shrink-0"
                             >
                               <FiExternalLink className="w-4 h-4 md:w-[1.1rem] md:h-[1.1rem]" />
                             </a>
@@ -928,7 +937,7 @@ export default function Home() {
                           onClick={() => toggleProject(project.id)}
                           aria-expanded={isExpanded}
                           aria-label={label(isExpanded ? t.ui.collapse : t.ui.expandDetails, project.title)}
-                          className="shrink-0 text-accent-muted hover:text-accent transition-colors cursor-pointer"
+                          className="shrink-0 p-2 -m-2 mt-[-0.25rem] md:p-0 md:m-0 text-accent-muted hover:text-accent transition-colors cursor-pointer"
                         >
                           <IoChevronDown
                             className={`w-5 h-5 transition-transform duration-300 ${
@@ -957,13 +966,13 @@ export default function Home() {
                             project.description.map((descPoint, descIndex) => (
                               <p
                                 key={descIndex}
-                                className="font-light text-sm md:text-base leading-relaxed text-muted text-justify mb-2 last:mb-0"
+                                className="font-light text-sm md:text-base leading-relaxed text-muted md:text-justify mb-2 last:mb-0"
                               >
                                 • {renderTextWithLinks(descPoint)}
                               </p>
                             ))
                           ) : (
-                            <p className="font-light text-sm md:text-base leading-relaxed text-muted text-justify">
+                            <p className="font-light text-sm md:text-base leading-relaxed text-muted md:text-justify">
                               {renderTextWithLinks(project.description)}
                             </p>
                           )}
@@ -988,7 +997,7 @@ export default function Home() {
                       {item.place}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between gap-3">
+                      <div className="flex flex-col md:flex-row md:items-baseline md:justify-between md:gap-3">
                         <h3 className="text-lg md:text-xl font-medium tracking-tight leading-snug">
                           {item.title}
                         </h3>
@@ -1033,7 +1042,7 @@ export default function Home() {
 
             <section id="about" className="scroll-mt-8 mb-16 reveal" data-reveal>
               <h2 className="clean-heading text-2xl md:text-3xl font-semibold mb-8">{t.sections.about}</h2>
-              <p className="text-base md:text-lg font-light leading-relaxed text-justify mb-8 reveal-child" style={{ '--reveal-index': 0 } as CSSProperties}>
+              <p className="text-base md:text-lg font-light leading-relaxed md:text-justify mb-8 reveal-child" style={{ '--reveal-index': 0 } as CSSProperties}>
                 {t.about.text} 
               </p>
               
